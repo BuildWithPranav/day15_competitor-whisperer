@@ -1,0 +1,33 @@
+# Competitor Whisperer configuration.
+# Copy to config.yaml and edit. Secrets go in .env (never here).
+
+db_path: data/whisperer.db
+request_delay: 1.0            # seconds between HTTP requests (be polite)
+openai_model: gpt-4o-mini     # any OpenAI-compatible model
+enabled_sources: [website, github, jobs, ads]
+
+# User agent used for scraping. Identify yourself honestly.
+user_agent: "CompetitorWhisperer/1.0 (+https://github.com/yourorg/competitor-whisperer)"
+
+competitors:
+  - name: "ExampleCorp"
+    website_targets:
+      - url: "https://example.com/"
+        label: "homepage"
+        # CSS selectors -> named sections that get tracked for changes
+        selectors:
+          hero: "h1"
+          pricing_hint: ".pricing"
+        track_meta: true            # track <meta> tag changes (SEO/positioning)
+        track_full_text: true
+    github_targets:
+      - repo: "octocat/Hello-World"   # owner/repo — real public repo for dry-run
+    jobs_targets:
+      # kind: "greenhouse" -> url is the board name (boards-api.greenhouse.io/v1/boards/<name>)
+      # kind: "lever"      -> url is the company name (api.lever.co/v0/postings/<name>)
+      - kind: "greenhouse"
+        url: "examplecorp"
+    ads_targets:
+      - provider: "meta"
+        page_id: "0"                # set to a real Meta Page ID
+        search_terms: ["examplecorp"]

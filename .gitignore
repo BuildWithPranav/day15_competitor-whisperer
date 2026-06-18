@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Project data (snapshots/signals DB, logs) — DO NOT commit
+data/
+*.db
+*.sqlite
+*.sqlite3
+logs/
+
+# Secrets — DO NOT COMMIT
+.env
+.env.*
+!.env.example
+config.yaml
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp

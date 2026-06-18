@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "competitor-whisperer"
+version = "0.1.0"
+description = "Autonomous competitive-intelligence pipeline: monitor competitor websites, GitHub, job boards & ad libraries, then deliver a predictive Slack briefing."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Competitor Whisperer" }]
+keywords = ["competitive-intelligence", "agent", "llm", "monitoring", "slack"]
+dependencies = [
+    "httpx>=0.27",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "aiosqlite>=0.20",
+    "tenacity>=8.2",
+    "structlog>=24.1",
+    "openai>=1.30",
+    "click>=8.1",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "ruff>=0.4"]
+
+[project.scripts]
+whisperer = "competitor_whisperer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
