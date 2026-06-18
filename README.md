@@ -419,4 +419,6 @@ allowing fully customized monitoring.
 > *"What are our competitors doing today that will affect us tomorrow?"*
 
 **Competitor Whisperer turns public signals into strategic advantage.**
---- *Day 15/27 — Built by Pranav | IIT Kharagpur · AI Automation Agency*
+--- 
+
+*Day 15/27 — Built by Pranav | IIT Kharagpur · AI Automation Agency*
